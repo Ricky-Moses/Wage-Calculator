@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="shortcut icon" href="./Img/budget.png" type="image/x-icon">
+    <title>Wage Illusion</title>
+  </head>
+  <body class="bg-neutral-900 flex justify-center font-sans">
+    <main class="text-neutral-400 w-full xl:w-2/3 p-2">
+      <section
+        class="py-4 px-6 rounded-2xl bg-neutral-700 border border-neutral-500"
+      >
+        <fieldset>
+          <legend>Wage Illusion</legend>
+          <div
+            class="flex items-center flex-wrap mt-2 [&>div]:flex [&>div]:flex-col [&>div]:flex-grow-1 [&>div]:gap-2 [&_input]:border [&_input]:border-neutral-600 [&_input]:w-10/12 [&_input]:p-2 [&_input]:px-3 [&_input]:text-white [&_input]:rounded-lg"
+          >
+            <div>
+              <label for="">Nominal wage(₹) ─ year 1</label>
+              <input
+                type="number"
+                name=""
+                id="nominalYearOne"
+                min="0"
+                value="33000"
+              />
+            </div>
+            <div>
+              <label for="">Nominal wage(₹) ─ year 2</label>
+              <input
+                type="number"
+                name=""
+                id="nominalYearTwo"
+                min="0"
+                value="35000"
+              />
+            </div>
+            <div>
+              <label for="">Inflation rate (%)</label>
+              <input
+                type="number"
+                name=""
+                id="inflationRate"
+                min="0"
+                value="4"
+              />
+            </div>
+          </div>
+        </fieldset>
+      </section>
+      <section
+        id="headResult"
+        class="grid grid-cols-2 md:grid-cols-4 p-2 gap-5 [&>div]:bg-neutral-800 [&>div]:p-4 [&>div]:rounded-lg [&_h1]:text-2xl text-white"
+      >
+        
+        <div>
+          <label for="">Real wage change</label>
+          <h1>4.0%</h1>
+        </div>
+        <div>
+          <label for="">Inflation rate</label>
+          <h1>4.0%</h1>
+        </div>
+        <div>
+          <label for="">Real wage (year 2)</label>
+          <h1>₹34,654</h1>
+        </div>
+      </section>
+      <section
+        class="rounded-2xl py-4 px-6 bg-neutral-700 border border-neutral-500"
+      >
+        <fieldset>
+          <legend>STEP ─ BY ─ STEP SOLUTION</legend>
+          <div class="border-s py-2 px-4 mt-2" id="nominalChange">
+            <h6 class="text-sm">Step 1</h6>
+            <h5 class="text-lg text-white">Calculate nominal wage change</h5>
+            <blockquote
+              class="bg-neutral-800 px-4 py-2 rounded-xl text-white my-2"
+            >
+              <p class="text-sm">
+                Nominal change = ((New wage − Old wage) / Old wage) × 100
+              </p>
+            </blockquote>
+            <div></div>
+          </div>
+          <div class="border-s py-2 px-4 mt-2" id="realValue">
+            <h6 class="text-sm">Step 2</h6>
+            <h5 class="text-lg text-white">
+              Deflate the new wage using the Fisher / real-value formula
+            </h5>
+            <blockquote
+              class="bg-neutral-800 px-4 py-2 rounded-xl text-white my-2"
+            >
+              <p class="text-sm">
+                Real wage (year 2) = Nominal wage(new wage) ÷ (1 + inflation
+                rate(π))
+              </p>
+            </blockquote>
+            <div></div>
+          </div>
+          <div class="border-s py-2 px-4 mt-2" id="realChange">
+            <h6 class="text-sm">Step 3</h6>
+            <h5 class="text-lg text-white">Calculate real wage change</h5>
+            <blockquote
+              class="bg-neutral-800 px-4 py-2 rounded-xl text-white my-2"
+            >
+              <p class="text-sm">
+                Real change = ((Real wage year 2 − Nominal wage year 1) / Nominal wage
+                year 1) × 100
+              </p>
+            </blockquote>
+            <div></div>
+          </div>
+        </fieldset>
+      </section>
+      <section id="conclusion"></section>
+    </main>
+    <script src="./main.js"></script>
+  </body>
+</html>
