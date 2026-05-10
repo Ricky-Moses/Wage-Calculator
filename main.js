@@ -1,5 +1,13 @@
 const body = document.querySelector("body");
 
+const input = body.querySelectorAll("input");
+
+input.forEach((inp) => {
+  inp.addEventListener("wheel", (e) => {
+    e.preventDefault();
+  });
+});
+
 const nominalYearOne = body.querySelector("#nominalYearOne");
 const nominalYearTwo = body.querySelector("#nominalYearTwo");
 const inflationRate = body.querySelector("#inflationRate");
@@ -33,20 +41,22 @@ function headResultFunc(_data = []) {
     {
       label: "Nominal wage rise",
       head: `${nominalWagePercentage.toFixed(2)}%`,
-      color: `${nominalWagePercentage < 0 ? `text-rose-500` : `text-teal-500`}`,
+      style: `bg-[#1a211f] rounded-2xl p-4 border border-t-4 ${nominalWagePercentage < 0 ? "border-rose-500 text-rose-400" : "border-teal-500 text-teal-400"}`,
     },
     {
       label: "Real wage change",
       head: `${realChangePercentage.toFixed(2)}%`,
-      color: `${realChangePercentage < 0 ? `text-rose-500` : `text-teal-500`}`,
+      style: `bg-[#1a211f]  rounded-2xl p-4 border border-t-4 ${realChangePercentage < 0 ? "border-rose-500 text-rose-400" : "border-teal-500 text-teal-400"}`,
     },
     {
       label: "Inflation rate",
       head: `${inflation.toFixed(2)}%`,
+      style: `bg-[#1a211f] border text-[#4fdbc8] rounded-2xl p-4`,
     },
     {
       label: "Real wage (year 2)",
       head: `₹${realWage.toFixed(0)}`,
+      style: `bg-[#1a211f] border text-[#4fdbc8] rounded-2xl p-4`,
     },
   ];
 
@@ -56,9 +66,15 @@ function headResultFunc(_data = []) {
         ${arrOfData
           ?.map(
             (list) => `
-            <div class="">
-                <label for="">${list.label}</label>
-                <h1 class="${list?.color}">${list.head}</h1>
+            <div
+              class="${list.style}"
+            >
+              <p class="mono text-[10px] text-[#bbcac6] mb-2 uppercase">
+                ${list.label}
+              </p>
+              <p class="text-xl font-bold ">
+                ${list.head}
+              </p>
             </div>
         `,
           )
@@ -66,9 +82,9 @@ function headResultFunc(_data = []) {
     `;
 }
 
-const nominalChange = body.querySelector("#nominalChange > div");
-const realValue = body.querySelector("#realValue > div");
-const realChange = body.querySelector("#realChange > div");
+const nominalChange = body.querySelector("#nominalChange > div div:last-child");
+const realValue = body.querySelector("#realValue > div div:last-child");
+const realChange = body.querySelector("#realChange > div div:last-child");
 const conclusion = body.querySelector("#conclusion");
 
 function nominalChangeFunc(_old, _new) {
@@ -78,9 +94,9 @@ function nominalChangeFunc(_old, _new) {
 
   nominalChange.innerHTML = `
         <p>
-            = ((${_new} − ${_old}) / ${_old}) × 100
+            ((${_new} − ${_old}) / ${_old}) × 100 = ${nominalWagePercentage.toFixed(2)}%
         </p>
-        <p>= ${nominalWagePercentage.toFixed(2)}%</p>
+        
     `;
 
   realValueFunc(_new, inflation);
@@ -93,8 +109,7 @@ function realValueFunc(_new, _inflation) {
   // console.info(realWage)
 
   realValue.innerHTML = `
-        <p>= ${_new} ÷ (1 + ${_inflation}/100)</p>
-        <p>= ₹${realWage.toFixed(0)}</p>
+        <p>${_new} ÷ (1 + ${_inflation}/100) = ₹${realWage.toFixed(0)}</p>
     `;
 
   realChangeFunc(realWage, oldWage);
@@ -106,8 +121,7 @@ function realChangeFunc(_real, _old) {
   realChangePercentage = ((_real - _old) / _old) * 100 || 0;
 
   realChange.innerHTML = `
-        <p>= ((${Math.round(_real)} − ${_old}) / ${_old}) × 100</p>
-        <p>= ${realChangePercentage.toFixed(2)}%</p>
+        <p>((${Math.round(_real)} − ${_old}) / ${_old}) × 100 = ${realChangePercentage.toFixed(2)}%</p>
     `;
 
   conclusionFunc(realChangePercentage);

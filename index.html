@@ -1,122 +1,236 @@
 <!doctype html>
-<html lang="en">
+<html class="dark" lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="shortcut icon" href="./Img/budget.png" type="image/x-icon">
-    <title>Wage Illusion</title>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Wage Illusion Calculator</title>
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --background: #0e1513;
+        --surface: #1a211f;
+        --surface-variant: #2f3634;
+        --on-surface: #dde4e1;
+        --on-surface-variant: #bbcac6;
+        --primary: #4fdbc8;
+        --secondary: #ffb2b7;
+        --outline: #3c4947;
+        --input-bg: #090f0e;
+      }
+      body {
+        background-color: var(--background);
+        color: var(--on-surface);
+        font-family: "Inter", sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+    </style>
   </head>
-  <body class="bg-neutral-900 flex justify-center font-sans">
-    <main class="text-neutral-400 w-full xl:w-2/3 p-2">
-      <section
-        class="py-4 px-6 rounded-2xl bg-neutral-700 border border-neutral-500"
-      >
-        <fieldset>
-          <legend>Wage Illusion</legend>
-          <div
-            class="flex items-center flex-wrap mt-2 [&>div]:flex [&>div]:flex-col [&>div]:flex-grow-1 [&>div]:gap-2 [&_input]:border [&_input]:border-neutral-600 [&_input]:w-10/12 [&_input]:p-2 [&_input]:px-3 [&_input]:text-white [&_input]:rounded-lg"
+  <body class="selection:bg-[#4fdbc8]/30">
+    <!-- Header -->
+    <header
+      class="sticky top-0 z-50 bg-[#0e1513]/80 backdrop-blur-md border-b border-[#3c4947]"
+    >
+      <div class="max-w-xl mx-auto flex items-center justify-between px-4 h-16">
+        <h1
+          class="text-2xl font-bold tracking-tighter text-[#4fdbc8] uppercase"
+        >
+          Wage Illusion
+        </h1>
+        <button
+          aria-label="Settings"
+          class="p-2 text-[#4fdbc8] hover:bg-[#2f3634] rounded-full transition-colors active:scale-95"
+        >
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+      </div>
+    </header>
+    <main class="max-w-xl mx-auto px-4 py-8 space-y-8">
+      <!-- Input Section -->
+      <section aria-labelledby="input-heading">
+        <div class="bg-[#1a211f] border border-[#3c4947] rounded-2xl p-6">
+          <h2
+            class="mono text-xs font-medium text-[#bbcac6] mb-6 uppercase tracking-widest"
+            id="input-heading"
           >
-            <div>
-              <label for="">Nominal wage(₹) ─ year 1</label>
+            Calculations Parameters
+          </h2>
+          <div class="space-y-6">
+            <div class="flex flex-col gap-2">
+              <label
+                class="mono text-[13px] uppercase text-[#4fdbc8]"
+                for="nominalYearOne"
+                >Nominal wage(₹) ─ year 1</label
+              >
               <input
-                type="number"
-                name=""
+                class="bg-[#090f0e] border-0 rounded-xl px-4 py-3 text-2xl font-bold focus:ring-2 focus:ring-[#4fdbc8] text-[#4fdbc8] outline-none transition-all"
                 id="nominalYearOne"
-                min="0"
+                type="number"
                 value="33000"
               />
             </div>
-            <div>
-              <label for="">Nominal wage(₹) ─ year 2</label>
+            <div class="flex flex-col gap-2">
+              <label
+                class="mono text-[13px] uppercase text-[#4fdbc8]"
+                for="nominalYearTwo"
+                >Nominal wage(₹) ─ year 2</label
+              >
               <input
-                type="number"
-                name=""
+                class="bg-[#090f0e] border-0 rounded-xl px-4 py-3 text-2xl font-bold focus:ring-2 focus:ring-[#4fdbc8] text-[#4fdbc8] outline-none transition-all"
                 id="nominalYearTwo"
-                min="0"
+                type="number"
                 value="35000"
               />
             </div>
-            <div>
-              <label for="">Inflation rate (%)</label>
+            <div class="flex flex-col gap-2">
+              <label
+                class="mono text-[13px] uppercase text-[#4fdbc8]"
+                for="inflationRate"
+                >Inflation rate (%)</label
+              >
               <input
-                type="number"
-                name=""
+                class="bg-[#090f0e] border-0 rounded-xl px-4 py-3 text-2xl font-bold focus:ring-2 focus:ring-[#4fdbc8] text-[#4fdbc8] outline-none transition-all"
                 id="inflationRate"
-                min="0"
+                type="number"
                 value="4"
               />
             </div>
           </div>
-        </fieldset>
+        </div>
       </section>
-      <section
-        id="headResult"
-        class="grid grid-cols-2 md:grid-cols-4 p-2 gap-5 [&>div]:bg-neutral-800 [&>div]:p-4 [&>div]:rounded-lg [&_h1]:text-2xl text-white"
+      <!-- Results Dashboard -->
+      <section aria-label="Summary Results" class="grid grid-cols-2 gap-4" id="headResult">
+      </section>
+      <!-- Step-by-Step Solution -->
+      <section aria-labelledby="steps-heading">
+        <div class="flex items-center gap-4 mb-6">
+          <h2
+            class="text-lg font-bold tracking-tight uppercase"
+            id="steps-heading"
+          >
+            Step ─ by ─ Step Solution
+          </h2>
+          <div class="h-px flex-1 bg-[#3c4947]"></div>
+        </div>
+        <div class="space-y-4">
+          <article class="bg-[#1a211f] border border-[#3c4947] rounded-2xl p-5">
+            <div class="flex items-start gap-4" id="nominalChange">
+              <span
+                class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-[#14b8a6] text-[#003731] font-bold"
+                >1</span
+              >
+              <div class="flex-1">
+                <h3 class="text-base font-semibold mb-2">
+                  Calculate nominal wage change
+                </h3>
+                <div
+                  class="bg-[#090f0e] p-3 rounded-xl mono text-xs mb-3 text-[#bbcac6]"
+                >
+                  Formula: ((New wage − Old wage) / Old wage) × 100
+                </div>
+                <div class="text-[#4fdbc8] font-bold text-sm"></div>
+              </div>
+            </div>
+          </article>
+          <article class="bg-[#1a211f] border border-[#3c4947] rounded-2xl p-5">
+            <div class="flex items-start gap-4" id="realValue">
+              <span
+                class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-[#14b8a6] text-[#003731] font-bold"
+                >2</span
+              >
+              <div class="flex-1">
+                <h3 class="text-base font-semibold mb-2">
+                  Deflate the new wage using the Fisher / real-value formula
+                </h3>
+                <div
+                  class="bg-[#090f0e] p-3 rounded-xl mono text-xs mb-3 text-[#bbcac6]"
+                >
+                  Formula: Real wage (year 2) = Nominal wage(new wage) ÷ (1 +
+                  inflation rate(π))
+                </div>
+                <div class="text-[#4fdbc8] font-bold text-sm"></div>
+              </div>
+            </div>
+          </article>
+          <article class="bg-[#1a211f] border border-[#3c4947] rounded-2xl p-5">
+            <div class="flex items-start gap-4" id="realChange">
+              <span
+                class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-[#14b8a6] text-[#003731] font-bold"
+                >3</span
+              >
+              <div class="flex-1">
+                <h3 class="text-base font-semibold mb-2">
+                  Calculate real wage change
+                </h3>
+                <div
+                  class="bg-[#090f0e] p-3 rounded-xl mono text-xs mb-3 text-[#bbcac6]"
+                >
+                  Formula: Real change = ((Real wage year 2 − Nominal wage year
+                  1) / Nominal wage year 1) × 100
+                </div>
+                <div class="text-[#4fdbc8] font-bold text-sm"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- Conclusion -->
+      <article
+        class="bg-[#1a211f] border-2 border-[#93000a] rounded-2xl p-6 relative overflow-hidden"
+        id="conclusion"
       >
-        
-        <div>
-          <label for="">Real wage change</label>
-          <h1>4.0%</h1>
+        <div class="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
+          <span
+            class="material-symbols-outlined text-8xl"
+            style="font-variation-settings: &quot;FILL&quot; 1"
+            >warning</span
+          >
         </div>
-        <div>
-          <label for="">Inflation rate</label>
-          <h1>4.0%</h1>
+        <div class="flex items-center gap-3 mb-4">
+          <span
+            class="material-symbols-outlined text-[#ffb2b7]"
+            style="font-variation-settings: &quot;FILL&quot; 1"
+            >report_problem</span
+          >
+          <span class="mono text-xs uppercase tracking-widest text-[#ffb2b7]"
+            >Interpretation</span
+          >
         </div>
-        <div>
-          <label for="">Real wage (year 2)</label>
-          <h1>₹34,654</h1>
-        </div>
-      </section>
-      <section
-        class="rounded-2xl py-4 px-6 bg-neutral-700 border border-neutral-500"
-      >
-        <fieldset>
-          <legend>STEP ─ BY ─ STEP SOLUTION</legend>
-          <div class="border-s py-2 px-4 mt-2" id="nominalChange">
-            <h6 class="text-sm">Step 1</h6>
-            <h5 class="text-lg text-white">Calculate nominal wage change</h5>
-            <blockquote
-              class="bg-neutral-800 px-4 py-2 rounded-xl text-white my-2"
-            >
-              <p class="text-sm">
-                Nominal change = ((New wage − Old wage) / Old wage) × 100
-              </p>
-            </blockquote>
-            <div></div>
-          </div>
-          <div class="border-s py-2 px-4 mt-2" id="realValue">
-            <h6 class="text-sm">Step 2</h6>
-            <h5 class="text-lg text-white">
-              Deflate the new wage using the Fisher / real-value formula
-            </h5>
-            <blockquote
-              class="bg-neutral-800 px-4 py-2 rounded-xl text-white my-2"
-            >
-              <p class="text-sm">
-                Real wage (year 2) = Nominal wage(new wage) ÷ (1 + inflation
-                rate(π))
-              </p>
-            </blockquote>
-            <div></div>
-          </div>
-          <div class="border-s py-2 px-4 mt-2" id="realChange">
-            <h6 class="text-sm">Step 3</h6>
-            <h5 class="text-lg text-white">Calculate real wage change</h5>
-            <blockquote
-              class="bg-neutral-800 px-4 py-2 rounded-xl text-white my-2"
-            >
-              <p class="text-sm">
-                Real change = ((Real wage year 2 − Nominal wage year 1) / Nominal wage
-                year 1) × 100
-              </p>
-            </blockquote>
-            <div></div>
-          </div>
-        </fieldset>
-      </section>
-      <section id="conclusion"></section>
+        <h4 class="text-xl font-bold mb-3">Inflation illusion detected...</h4>
+        <p class="text-[#bbcac6] leading-relaxed text-sm">
+          While your nominal paycheck grew by
+          <span class="text-[#4fdbc8] font-bold">6.06%</span>, your actual
+          purchasing power plummeted. After accounting for inflation, your
+          wealth effectively decreased by
+          <span class="text-[#ffb2b7] font-bold">1.98%</span>. You are working
+          for more currency, but less value.
+        </p>
+      </article>
     </main>
-    <script src="./main.js"></script>
+    <footer
+      class="max-w-xl mx-auto px-4 py-12 text-center border-t border-[#3c4947]/30"
+    >
+      <p class="mono text-[10px] text-[#bbcac6] uppercase tracking-[0.2em]">
+        Wage Illusion Calculator • Real Value Insights
+      </p>
+    </footer>
+
+    <script src="main.js"></script>
   </body>
 </html>
