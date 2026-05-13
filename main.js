@@ -72,7 +72,7 @@ function headResultFunc(_data = []) {
               <p class="mono text-[10px] text-[#bbcac6] mb-2 uppercase">
                 ${list.label}
               </p>
-              <p class="text-xl font-bold ">
+              <p class="text-xl font-bold">
                 ${list.head}
               </p>
             </div>
